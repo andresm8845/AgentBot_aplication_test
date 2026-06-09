@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "AgentBotDemo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:5114/"
+      }
+    },
+    {
+      "name": "Create Agent Bot",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Voice AI Bot\",\n  \"description\": \"Bot demo conectado a Gemini\",\n  \"outgoingUrl\": \"http://localhost:8080/api/agent-bot-webhook/gemini\",\n  \"botType\": \"webhook\",\n  \"avatarUrl\": null,\n  \"botConfig\": \"{\\\"provider\\\":\\\"gemini\\\",\\\"model\\\":\\\"gemini-2.5-flash\\\"}\"\n}"
+        },
+        "url": "http://localhost:5114/api/agent-bots"
+      }
+    },
+    {
+      "name": "List Agent Bots",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:5114/api/agent-bots"
+      }
+    },
+    {
+      "name": "Assign Bot To Inbox",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"agentBotId\": 1\n}"
+        },
+        "url": "http://localhost:5114/api/inboxes/1/agent-bot"
+      }
+    },
+    {
+      "name": "Simulate Incoming Message",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": 100,\n  \"content\": \"Hola, necesito ayuda con mi pedido\"\n}"
+        },
+        "url": "http://localhost:5114/api/inboxes/1/messages"
+      }
+    },
+    {
+      "name": "Direct Gemini Webhook Test",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event\": \"message_created\",\n  \"inbox\": {\n    \"id\": 1\n  },\n  \"conversation\": {\n    \"id\": 100\n  },\n  \"message\": {\n    \"id\": 1,\n    \"content\": \"Hola, necesito ayuda con mi pedido\",\n    \"message_type\": \"incoming\"\n  },\n  \"agentBot\": {\n    \"id\": 1,\n    \"name\": \"Voice AI Bot\"\n  }\n}"
+        },
+        "url": "http://localhost:5114/api/agent-bot-webhook/gemini"
+      }
+    }
+  ]
+}
