@@ -21,6 +21,7 @@ builder.Services.Configure<GeminiOptions>(builder.Configuration.GetSection("Gemi
 builder.Services.AddScoped<AgentBotService>();
 builder.Services.AddScoped<AgentBotInboxService>();
 builder.Services.AddScoped<MessageSimulationService>();
+builder.Services.AddHttpClient();
 builder.Services.AddHttpClient<AgentBotWebhookService>();
 
 builder.Services.AddHttpClient<GeminiChatService>((serviceProvider, client) =>
